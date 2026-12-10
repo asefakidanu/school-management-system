@@ -12,6 +12,9 @@ import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage";
 
 import ProtectedRoute from "./ProtectedRoute";
 
+import AdminLayout from "../features/admin/layouts/AdminLayout";
+import AdminDashboardPage from "../features/admin/pages/AdminDashboardPage";
+
 function UnauthorizedPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 px-6 text-center">
@@ -48,33 +51,45 @@ export default function AppRoutes() {
     <BrowserRouter>
       <Routes>
         {/* Public routes */}
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route
+          path="/"
+          element={<Navigate to="/login" replace />}
+        />
 
-        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/login"
+          element={<LoginPage />}
+        />
 
-        <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/register"
+          element={<RegisterPage />}
+        />
 
         <Route
           path="/forgot-password"
           element={<ForgotPasswordPage />}
         />
 
+        {/* Unauthorized page */}
         <Route
           path="/unauthorized"
           element={<UnauthorizedPage />}
         />
 
-        {/* Admin routes */}
+        {/* Admin dashboard */}
         <Route
           path="/admin/dashboard"
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
-              <DashboardPlaceholder role="Admin" />
+              <AdminLayout>
+                <AdminDashboardPage />
+              </AdminLayout>
             </ProtectedRoute>
           }
         />
 
-        {/* Teacher routes */}
+        {/* Teacher dashboard */}
         <Route
           path="/teacher/dashboard"
           element={
@@ -84,7 +99,7 @@ export default function AppRoutes() {
           }
         />
 
-        {/* Student routes */}
+        {/* Student dashboard */}
         <Route
           path="/student/dashboard"
           element={
@@ -94,7 +109,7 @@ export default function AppRoutes() {
           }
         />
 
-        {/* Family routes */}
+        {/* Family dashboard */}
         <Route
           path="/family/dashboard"
           element={
