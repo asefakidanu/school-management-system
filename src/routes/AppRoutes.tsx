@@ -18,6 +18,8 @@ import ProtectedRoute from "./ProtectedRoute";
 import AdminLayout from "../features/admin/layouts/AdminLayout";
 import AdminDashboardPage from "../features/admin/pages/AdminDashboardPage";
 import StudentsPage from "../features/admin/pages/StudentsPage";
+import TeachersPage from "../features/admin/pages/TeachersPage";
+import FamiliesPage from "../features/admin/pages/FamiliesPage";
 
 // Unauthorized page
 function UnauthorizedPage() {
@@ -108,6 +110,28 @@ export default function AppRoutes() {
             </ProtectedRoute>
           }
         />
+
+        <Route
+  path="/admin/teachers"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <TeachersPage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/families"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <FamiliesPage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
 
         {/* ================= TEACHER ROUTES ================= */}
 

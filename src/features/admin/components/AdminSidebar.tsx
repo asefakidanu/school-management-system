@@ -6,7 +6,7 @@ import {
   LayoutDashboard,
   Users,
   GraduationCap,
-  UserRound,
+//   UserRound,
   BookOpen,
   ClipboardCheck,
   FileText,
@@ -20,8 +20,16 @@ const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/admin/dashboard", active: true },
   {
   name: "Students", icon: GraduationCap, path: "/admin/students",},
-  { name: "Teachers", icon: Users },
-  { name: "Families", icon: UserRound },
+  {
+  name: "Teachers",
+  icon: Users,
+  path: "/admin/teachers",
+},
+{
+  name: "Families",
+  icon: Users,
+  path: "/admin/families",
+},
   { name: "Academics", icon: BookOpen },
   { name: "Attendance", icon: ClipboardCheck },
   { name: "Examinations", icon: FileText },
