@@ -6,15 +6,20 @@ import {
   Navigate,
 } from "react-router-dom";
 
+// Authentication pages
 import LoginPage from "../features/auth/pages/LoginPage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
 import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage";
 
+// Route protection
 import ProtectedRoute from "./ProtectedRoute";
 
+// Admin layout and pages
 import AdminLayout from "../features/admin/layouts/AdminLayout";
 import AdminDashboardPage from "../features/admin/pages/AdminDashboardPage";
+import StudentsPage from "../features/admin/pages/StudentsPage";
 
+// Unauthorized page
 function UnauthorizedPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 px-6 text-center">
@@ -36,6 +41,7 @@ function UnauthorizedPage() {
   );
 }
 
+// Temporary dashboards until we build their actual pages
 function DashboardPlaceholder({ role }: { role: string }) {
   return (
     <div className="flex min-h-screen items-center justify-center">
@@ -50,7 +56,8 @@ export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public routes */}
+        {/* ================= PUBLIC ROUTES ================= */}
+
         <Route
           path="/"
           element={<Navigate to="/login" replace />}
@@ -71,13 +78,15 @@ export default function AppRoutes() {
           element={<ForgotPasswordPage />}
         />
 
-        {/* Unauthorized page */}
+        {/* ================= GENERAL ROUTES ================= */}
+
         <Route
           path="/unauthorized"
           element={<UnauthorizedPage />}
         />
 
-        {/* Admin dashboard */}
+        {/* ================= ADMIN ROUTES ================= */}
+
         <Route
           path="/admin/dashboard"
           element={
@@ -89,7 +98,19 @@ export default function AppRoutes() {
           }
         />
 
-        {/* Teacher dashboard */}
+        <Route
+          path="/admin/students"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <AdminLayout>
+                <StudentsPage />
+              </AdminLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* ================= TEACHER ROUTES ================= */}
+
         <Route
           path="/teacher/dashboard"
           element={
@@ -99,7 +120,8 @@ export default function AppRoutes() {
           }
         />
 
-        {/* Student dashboard */}
+        {/* ================= STUDENT ROUTES ================= */}
+
         <Route
           path="/student/dashboard"
           element={
@@ -109,7 +131,8 @@ export default function AppRoutes() {
           }
         />
 
-        {/* Family dashboard */}
+        {/* ================= FAMILY ROUTES ================= */}
+
         <Route
           path="/family/dashboard"
           element={
@@ -119,7 +142,8 @@ export default function AppRoutes() {
           }
         />
 
-        {/* Unknown routes */}
+        {/* ================= UNKNOWN ROUTES ================= */}
+
         <Route
           path="*"
           element={<Navigate to="/login" replace />}

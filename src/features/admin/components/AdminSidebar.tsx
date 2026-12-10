@@ -18,7 +18,8 @@ import {
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/admin/dashboard", active: true },
-  { name: "Students", icon: GraduationCap },
+  {
+  name: "Students", icon: GraduationCap, path: "/admin/students",},
   { name: "Teachers", icon: Users },
   { name: "Families", icon: UserRound },
   { name: "Academics", icon: BookOpen },
