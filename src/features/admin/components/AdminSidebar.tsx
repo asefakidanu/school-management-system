@@ -69,7 +69,11 @@ const menuItems = [
   icon: CalendarDays,
   path: "/admin/timetable",
 },
-  { name: "Fees & Payments", icon: Wallet },
+  {
+  name: "Fees & Payments",
+  icon: Wallet,
+  path: "/admin/fees-payments",
+},
   {
   name: "Reports",
   icon: BarChart3,

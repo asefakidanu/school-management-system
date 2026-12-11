@@ -28,6 +28,7 @@ import ResultsPage from "../features/admin/pages/ResultsPage";
 import TimetablePage from "../features/admin/pages/TimetablePage";
 import ReportsPage from "../features/admin/pages/ReportsPage";
 import SettingsPage from "../features/admin/pages/SettingsPage";
+import FeesPaymentsPage from "../features/admin/pages/FeesPaymentsPage";
 
 // Unauthorized page
 function UnauthorizedPage() {
@@ -224,6 +225,17 @@ export default function AppRoutes() {
     <ProtectedRoute allowedRoles={["admin"]}>
       <AdminLayout>
         <SettingsPage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/fees-payments"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <FeesPaymentsPage />
       </AdminLayout>
     </ProtectedRoute>
   }
