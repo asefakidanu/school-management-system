@@ -20,6 +20,11 @@ import AdminDashboardPage from "../features/admin/pages/AdminDashboardPage";
 import StudentsPage from "../features/admin/pages/StudentsPage";
 import TeachersPage from "../features/admin/pages/TeachersPage";
 import FamiliesPage from "../features/admin/pages/FamiliesPage";
+import AcademicPage from "../features/admin/pages/AcademicPage";
+import AttendancePage from "../features/admin/pages/AttendancePage";
+import ExaminationsPage from "../features/admin/pages/ExaminationsPage";
+import ExamMarksPage from "../features/admin/pages/ExamMarksPage";
+import ResultsPage from "../features/admin/pages/ResultsPage";
 
 // Unauthorized page
 function UnauthorizedPage() {
@@ -128,6 +133,61 @@ export default function AppRoutes() {
     <ProtectedRoute allowedRoles={["admin"]}>
       <AdminLayout>
         <FamiliesPage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/academics"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <AcademicPage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/attendance"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <AttendancePage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/examinations"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <ExaminationsPage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/exam-marks"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <ExamMarksPage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/results"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <ResultsPage />
       </AdminLayout>
     </ProtectedRoute>
   }

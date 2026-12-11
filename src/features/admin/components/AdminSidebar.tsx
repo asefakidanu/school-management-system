@@ -6,7 +6,7 @@ import {
   LayoutDashboard,
   Users,
   GraduationCap,
-//   UserRound,
+  // UserRound,
   BookOpen,
   ClipboardCheck,
   FileText,
@@ -14,12 +14,19 @@ import {
   Wallet,
   BarChart3,
   Settings,
+  FileSpreadsheet,
 } from "lucide-react";
 
 const menuItems = [
-  { name: "Dashboard", icon: LayoutDashboard, path: "/admin/dashboard", active: true },
+  { name: "Dashboard", 
+    icon: LayoutDashboard, 
+    path: "/admin/dashboard", active: true 
+  },
   {
-  name: "Students", icon: GraduationCap, path: "/admin/students",},
+  name: "Students",
+  icon: GraduationCap,
+  path: "/admin/students",
+},
   {
   name: "Teachers",
   icon: Users,
@@ -30,9 +37,33 @@ const menuItems = [
   icon: Users,
   path: "/admin/families",
 },
-  { name: "Academics", icon: BookOpen },
-  { name: "Attendance", icon: ClipboardCheck },
-  { name: "Examinations", icon: FileText },
+  {
+  name: "Academics",
+  icon: BookOpen,
+  path: "/admin/academics",
+},
+ {
+  name: "Attendance",
+  icon: ClipboardCheck,
+  path: "/admin/attendance",
+},
+  {
+  name: "Examinations",
+  icon: FileText,
+  path: "/admin/examinations",
+},
+
+{
+  name: "Exam Marks",
+  icon: FileSpreadsheet,
+  path: "/admin/exam-marks",
+},
+
+{
+  name: "Results",
+  icon: BarChart3,
+  path: "/admin/results",
+},
   { name: "Timetable", icon: CalendarDays },
   { name: "Fees & Payments", icon: Wallet },
   { name: "Reports", icon: BarChart3 },
