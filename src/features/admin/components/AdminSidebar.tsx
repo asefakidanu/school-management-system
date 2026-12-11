@@ -64,9 +64,17 @@ const menuItems = [
   icon: BarChart3,
   path: "/admin/results",
 },
-  { name: "Timetable", icon: CalendarDays },
+  {
+  name: "Timetable",
+  icon: CalendarDays,
+  path: "/admin/timetable",
+},
   { name: "Fees & Payments", icon: Wallet },
-  { name: "Reports", icon: BarChart3 },
+  {
+  name: "Reports",
+  icon: BarChart3,
+  path: "/admin/reports",
+},
   { name: "Settings", icon: Settings },
 ];
 

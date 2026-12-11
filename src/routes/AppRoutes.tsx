@@ -25,6 +25,8 @@ import AttendancePage from "../features/admin/pages/AttendancePage";
 import ExaminationsPage from "../features/admin/pages/ExaminationsPage";
 import ExamMarksPage from "../features/admin/pages/ExamMarksPage";
 import ResultsPage from "../features/admin/pages/ResultsPage";
+import TimetablePage from "../features/admin/pages/TimetablePage";
+import ReportsPage from "../features/admin/pages/ReportsPage";
 
 // Unauthorized page
 function UnauthorizedPage() {
@@ -188,6 +190,28 @@ export default function AppRoutes() {
     <ProtectedRoute allowedRoles={["admin"]}>
       <AdminLayout>
         <ResultsPage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/timetable"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <TimetablePage />
+      </AdminLayout>
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/reports"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <AdminLayout>
+        <ReportsPage />
       </AdminLayout>
     </ProtectedRoute>
   }
