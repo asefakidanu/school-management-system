@@ -75,7 +75,11 @@ const menuItems = [
   icon: BarChart3,
   path: "/admin/reports",
 },
-  { name: "Settings", icon: Settings },
+ {
+  name: "Settings",
+  icon: Settings,
+  path: "/admin/settings",
+},
 ];
 
 export default function AdminSidebar() {
